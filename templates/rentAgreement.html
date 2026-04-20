@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 12pt;
+    line-height: 1.8;
+    color: #1a1a1a;
+    padding: 50px 60px;
+  }
+  .page-header {
+    text-align: center;
+    border-bottom: 3px double #000;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+  }
+  .doc-title { font-size: 20pt; font-weight: bold; letter-spacing: 3px; text-transform: uppercase; }
+  .doc-subtitle { font-size: 11pt; color: #333; margin-top: 6px; }
+  .section { margin-bottom: 22px; }
+  .section-heading {
+    font-size: 13pt; font-weight: bold; text-decoration: underline;
+    margin-bottom: 8px; text-transform: uppercase;
+  }
+  p { margin-bottom: 10px; text-align: justify; }
+  .parties-block {
+    background: #f0f4ff;
+    border-left: 4px solid #2563eb;
+    padding: 16px 20px;
+    margin: 20px 0;
+    border-radius: 2px;
+  }
+  .detail-table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+  .detail-table td { padding: 8px 12px; border: 1px solid #ddd; font-size: 11pt; }
+  .detail-table td:first-child { font-weight: bold; width: 40%; background: #f5f5f5; }
+  .clause { margin-bottom: 14px; }
+  .clause-number { font-weight: bold; margin-right: 6px; }
+  .signature-section { margin-top: 60px; border-top: 2px solid #000; padding-top: 20px; }
+  .sig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 20px; }
+  .sig-box { }
+  .sig-label { font-weight: bold; margin-bottom: 4px; }
+  .sig-line { border-bottom: 1px solid #000; height: 50px; margin-bottom: 6px; }
+  .sig-detail { font-size: 10pt; color: #444; }
+  .stamp-area {
+    border: 2px dashed #aaa; width: 120px; height: 120px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 9pt; color: #888; text-align: center; margin-top: 10px;
+  }
+  .highlight-box {
+    background: #fffde7; border: 1px solid #f9a825;
+    padding: 12px 16px; border-radius: 4px; margin: 14px 0;
+    font-size: 11pt;
+  }
+  .disclaimer {
+    background: #fff8e1; border: 1px solid #f0c040; border-radius: 4px;
+    padding: 12px 16px; margin-top: 40px; font-size: 9.5pt; color: #555; font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="doc-title">Rent Agreement</div>
+  <div class="doc-subtitle">Lease / Rental Agreement under Transfer of Property Act, 1882</div>
+  <div class="doc-subtitle">Date: <strong>{{agreementDate}}</strong> &nbsp;|&nbsp; Place: <strong>{{agreementPlace}}</strong></div>
+</div>
+
+<div class="section">
+  <p>This Rent Agreement (<strong>"Agreement"</strong>) is entered into at <strong>{{agreementPlace}}</strong> on <strong>{{agreementDate}}</strong>,</p>
+  <div class="parties-block">
+    <p><strong>LANDLORD / LESSOR:</strong><br/>
+    <strong>{{landlordName}}</strong>, Son/Daughter/Wife of {{landlordFatherName}},<br/>
+    Address: {{landlordAddress}}, {{landlordCity}} – {{landlordPincode}},<br/>
+    Aadhar No. / PAN: {{landlordIdNumber}}<br/>
+    (hereinafter referred to as the <strong>"Landlord"</strong>)
+    </p>
+    <p style="text-align:center; font-weight:bold; margin: 12px 0;">AND</p>
+    <p><strong>TENANT / LESSEE:</strong><br/>
+    <strong>{{tenantName}}</strong>, Son/Daughter/Wife of {{tenantFatherName}},<br/>
+    Address: {{tenantPermanentAddress}},<br/>
+    Aadhar No. / PAN: {{tenantIdNumber}},<br/>
+    Contact: {{tenantContact}}<br/>
+    (hereinafter referred to as the <strong>"Tenant"</strong>)
+    </p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-heading">1. Demised Premises</div>
+  <p>The Landlord hereby agrees to let out and the Tenant agrees to take on rent the following premises:</p>
+  <table class="detail-table">
+    <tr><td>Property Address</td><td>{{propertyAddress}}, {{propertyCity}} – {{propertyPincode}}</td></tr>
+    <tr><td>Type of Property</td><td>{{propertyType}}</td></tr>
+    <tr><td>Floor / Unit</td><td>{{propertyFloor}}</td></tr>
+    <tr><td>Carpet Area (approx.)</td><td>{{propertyArea}} sq. ft.</td></tr>
+    <tr><td>Furnished Status</td><td>{{furnishedStatus}}</td></tr>
+  </table>
+</div>
+
+<div class="section">
+  <div class="section-heading">2. Term of Tenancy</div>
+  <div class="highlight-box">
+    <strong>Commencement Date:</strong> {{leaseStartDate}}<br/>
+    <strong>Expiry Date:</strong> {{leaseEndDate}}<br/>
+    <strong>Lease Duration:</strong> {{leaseDuration}} months / years<br/>
+    <strong>Lock-in Period:</strong> {{lockInPeriod}} months
+  </div>
+  <p>This Agreement shall be effective from <strong>{{leaseStartDate}}</strong> and shall expire on <strong>{{leaseEndDate}}</strong>, unless renewed by mutual written agreement of both Parties. After expiry, the Tenant shall vacate the premises within 15 (fifteen) days without any further notice.</p>
+</div>
+
+<div class="section">
+  <div class="section-heading">3. Rent and Payment Terms</div>
+  <div class="highlight-box">
+    <strong>Monthly Rent:</strong> ₹{{monthlyRent}} (Rupees {{monthlyRentInWords}} Only)<br/>
+    <strong>Payment Due Date:</strong> On or before the {{rentDueDay}} day of each month<br/>
+    <strong>Payment Mode:</strong> {{paymentMode}}<br/>
+    <strong>Late Payment Penalty:</strong> ₹{{latePenalty}} per day after due date
+  </div>
+  <p><span class="clause-number">3.1</span> The Tenant shall pay the monthly rent of <strong>₹{{monthlyRent}}/-</strong> (Rupees {{monthlyRentInWords}} only) per month in advance on or before the {{rentDueDay}}th day of each calendar month.</p>
+  <p><span class="clause-number">3.2</span> The rent shall be subject to an annual increase of <strong>{{rentIncrease}}%</strong> on each anniversary of this Agreement.</p>
+  <p><span class="clause-number">3.3</span> All payments shall be made via {{paymentMode}} to account details provided by the Landlord.</p>
+</div>
+
+<div class="section">
+  <div class="section-heading">4. Security Deposit</div>
+  <div class="highlight-box">
+    <strong>Security Deposit Amount:</strong> ₹{{securityDeposit}} (Rupees {{securityDepositInWords}} Only)<br/>
+    <strong>Paid on:</strong> {{depositPaidDate}}
+  </div>
+  <p><span class="clause-number">4.1</span> The Tenant has paid a refundable security deposit of <strong>₹{{securityDeposit}}/-</strong> (Rupees {{securityDepositInWords}} Only) to the Landlord, the receipt of which is hereby acknowledged.</p>
+  <p><span class="clause-number">4.2</span> The security deposit shall be returned to the Tenant within 30 (thirty) days of vacating the premises, after deducting any outstanding dues, unpaid utility bills, or damages beyond normal wear and tear.</p>
+  <p><span class="clause-number">4.3</span> No interest shall be payable on the security deposit amount.</p>
+</div>
+
+<div class="section">
+  <div class="section-heading">5. Utilities and Maintenance</div>
+  <p><span class="clause-number">5.1</span> The Tenant shall be responsible for payment of electricity, water, gas, internet, and any other utility charges consumed during the tenancy period.</p>
+  <p><span class="clause-number">5.2</span> Society maintenance charges / building maintenance: {{maintenanceResponsibility}}.</p>
+  <p><span class="clause-number">5.3</span> The Tenant shall maintain the premises in good and clean condition. Minor repairs (up to ₹500/-) shall be the Tenant's responsibility. Major structural repairs shall be the Landlord's responsibility.</p>
+</div>
+
+<div class="section">
+  <div class="section-heading">6. Terms and Conditions</div>
+  <p><span class="clause-number">6.1 Use of Premises:</span> The premises shall be used exclusively for <strong>{{purposeOfUse}}</strong> purposes only. The Tenant shall not use the premises for any illegal, commercial, or immoral activities.</p>
+  <p><span class="clause-number">6.2 Sub-letting:</span> The Tenant shall not sub-let, assign, or transfer the premises or any part thereof to any third party without the prior written consent of the Landlord.</p>
+  <p><span class="clause-number">6.3 Alterations:</span> The Tenant shall not make any structural alterations, additions, or modifications to the premises without prior written consent of the Landlord.</p>
+  <p><span class="clause-number">6.4 Access:</span> The Landlord shall have the right to inspect the premises with 24-hour prior notice to the Tenant.</p>
+  <p><span class="clause-number">6.5 Pets:</span> {{petPolicy}}.</p>
+  <p><span class="clause-number">6.6 Nuisance:</span> The Tenant shall not cause any nuisance, annoyance, or inconvenience to neighbors and shall comply with all applicable laws, rules, and regulations.</p>
+  <p><span class="clause-number">6.7 Prohibited Activities:</span> The Tenant shall not store hazardous materials, conduct unauthorized business activities, or engage in any illegal activities in the premises.</p>
+</div>
+
+<div class="section">
+  <div class="section-heading">7. Termination</div>
+  <p><span class="clause-number">7.1</span> Either Party may terminate this Agreement before the expiry date by giving <strong>{{noticePeriod}} months'</strong> written notice to the other Party.</p>
+  <p><span class="clause-number">7.2</span> The Landlord may terminate this Agreement immediately upon the Tenant's breach of any material term of this Agreement, including non-payment of rent for more than 2 (two) months.</p>
+  <p><span class="clause-number">7.3</span> Upon termination, the Tenant shall hand over vacant possession of the premises in its original condition (subject to normal wear and tear), along with all keys, access cards, and documents.</p>
+</div>
+
+<div class="section">
+  <div class="section-heading">8. Governing Law and Jurisdiction</div>
+  <p>This Agreement shall be governed by and construed in accordance with the laws of India, including the Transfer of Property Act, 1882, and the Registration Act, 1908. Any disputes arising out of this Agreement shall be subject to the exclusive jurisdiction of the courts at <strong>{{jurisdiction}}</strong>.</p>
+</div>
+
+<div class="section">
+  <div class="section-heading">9. Registration</div>
+  <p>Both Parties agree that this Agreement {{registrationClause}}. If registered, the cost of registration, stamp duty, and all related charges shall be borne equally by both Parties unless otherwise agreed in writing.</p>
+</div>
+
+<p>IN WITNESS WHEREOF, both Parties have signed this Agreement on the date and place first written above.</p>
+
+<div class="signature-section">
+  <div class="sig-grid">
+    <div class="sig-box">
+      <div class="sig-label">LANDLORD</div>
+      <div class="sig-line"></div>
+      <div class="sig-detail">Name: {{landlordName}}</div>
+      <div class="sig-detail">Date: _______________</div>
+      <div class="stamp-area">Landlord<br/>Seal / Stamp</div>
+    </div>
+    <div class="sig-box">
+      <div class="sig-label">TENANT</div>
+      <div class="sig-line"></div>
+      <div class="sig-detail">Name: {{tenantName}}</div>
+      <div class="sig-detail">Date: _______________</div>
+      <div class="stamp-area">Tenant<br/>Seal / Stamp</div>
+    </div>
+  </div>
+
+  <div style="margin-top:40px;">
+    <div class="section-heading">Witnesses</div>
+    <div class="sig-grid" style="margin-top:16px;">
+      <div class="sig-box">
+        <div class="sig-label">Witness 1</div>
+        <div class="sig-line"></div>
+        <div class="sig-detail">Name: _______________</div>
+        <div class="sig-detail">Address: _______________</div>
+        <div class="sig-detail">Aadhar/PAN: _______________</div>
+      </div>
+      <div class="sig-box">
+        <div class="sig-label">Witness 2</div>
+        <div class="sig-line"></div>
+        <div class="sig-detail">Name: _______________</div>
+        <div class="sig-detail">Address: _______________</div>
+        <div class="sig-detail">Aadhar/PAN: _______________</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <strong>Disclaimer:</strong> This Rent Agreement has been auto-generated by LegalDoc AI for informational purposes only. It is strongly recommended to get this agreement registered with the Sub-Registrar's office. This document is not a substitute for professional legal advice. LegalDoc AI does not assume any liability for the use of this document.
+</div>
+
+</body>
+</html>

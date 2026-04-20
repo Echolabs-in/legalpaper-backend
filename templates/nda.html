@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 12pt;
+    line-height: 1.8;
+    color: #1a1a1a;
+    padding: 50px 60px;
+  }
+  .page-header {
+    text-align: center;
+    border-bottom: 3px double #000;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+  }
+  .doc-title {
+    font-size: 20pt;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .doc-subtitle {
+    font-size: 11pt;
+    color: #333;
+    margin-top: 6px;
+  }
+  .section {
+    margin-bottom: 22px;
+  }
+  .section-heading {
+    font-size: 13pt;
+    font-weight: bold;
+    text-decoration: underline;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  p { margin-bottom: 10px; text-align: justify; }
+  .parties-block {
+    background: #f9f9f9;
+    border-left: 4px solid #2c3e50;
+    padding: 16px 20px;
+    margin: 20px 0;
+    border-radius: 2px;
+  }
+  .parties-block strong { color: #2c3e50; }
+  .clause { margin-bottom: 14px; }
+  .clause-number { font-weight: bold; margin-right: 6px; }
+  .signature-section {
+    margin-top: 60px;
+    border-top: 2px solid #000;
+    padding-top: 20px;
+  }
+  .sig-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 20px;
+  }
+  .sig-box { }
+  .sig-label { font-weight: bold; margin-bottom: 4px; }
+  .sig-line {
+    border-bottom: 1px solid #000;
+    height: 50px;
+    margin-bottom: 6px;
+  }
+  .sig-detail { font-size: 10pt; color: #444; }
+  .witness-section {
+    margin-top: 40px;
+  }
+  .disclaimer {
+    background: #fff8e1;
+    border: 1px solid #f0c040;
+    border-radius: 4px;
+    padding: 12px 16px;
+    margin-top: 40px;
+    font-size: 9.5pt;
+    color: #555;
+    font-style: italic;
+  }
+  .stamp-area {
+    border: 2px dashed #aaa;
+    width: 120px;
+    height: 120px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9pt;
+    color: #888;
+    text-align: center;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="doc-title">Non-Disclosure Agreement</div>
+  <div class="doc-subtitle">Confidentiality Agreement under Indian Contract Act, 1872</div>
+  <div class="doc-subtitle">Date: <strong>{{date}}</strong> &nbsp;|&nbsp; Place: <strong>{{place}}</strong></div>
+</div>
+
+<div class="section">
+  <div class="section-heading">Parties to This Agreement</div>
+  <div class="parties-block">
+    <p><strong>DISCLOSING PARTY:</strong><br/>
+    <strong>{{disclosingPartyName}}</strong><br/>
+    Address: {{disclosingPartyAddress}}<br/>
+    (hereinafter referred to as the <strong>"Disclosing Party"</strong>)
+    </p>
+    <p style="margin-top:12px;"><strong>AND</strong></p>
+    <p style="margin-top:12px;"><strong>RECEIVING PARTY:</strong><br/>
+    <strong>{{receivingPartyName}}</strong><br/>
+    Address: {{receivingPartyAddress}}<br/>
+    (hereinafter referred to as the <strong>"Receiving Party"</strong>)
+    </p>
+  </div>
+  <p>The Disclosing Party and the Receiving Party are individually referred to as a "Party" and collectively as the "Parties."</p>
+</div>
+
+<div class="section">
+  <div class="section-heading">Recitals</div>
+  <p>WHEREAS, the Disclosing Party possesses certain confidential and proprietary information relating to <strong>{{purposeOfDisclosure}}</strong> (the "Purpose"); and</p>
+  <p>WHEREAS, the Receiving Party is willing to receive disclosure of the Confidential Information for the Purpose, subject to the terms and conditions set forth herein;</p>
+  <p>NOW, THEREFORE, in consideration of the mutual promises and covenants contained herein and for other good and valuable consideration, the receipt of which is hereby acknowledged, the Parties agree as follows:</p>
+</div>
+
+<div class="section">
+  <div class="section-heading">1. Definition of Confidential Information</div>
+  <p><span class="clause-number">1.1</span> For purposes of this Agreement, "Confidential Information" means any and all information or data that has or could have commercial value or other utility in the business in which the Disclosing Party is engaged, including but not limited to: technical data, trade secrets, know-how, research, product plans, products, services, customers, markets, software, developments, inventions, processes, formulas, technology, designs, drawings, engineering, hardware configuration information, marketing plans, business plans, financial data, and other business information disclosed by the Disclosing Party either directly or indirectly.</p>
+  <p><span class="clause-number">1.2</span> Confidential Information does not include information that: (a) is or becomes publicly known through no breach of this Agreement; (b) was rightfully in the Receiving Party's possession prior to disclosure; (c) is independently developed by the Receiving Party without use of or reference to the Confidential Information; or (d) is required to be disclosed by applicable law or court order.</p>
+</div>
+
+<div class="section">
+  <div class="section-heading">2. Obligations of the Receiving Party</div>
+  <p><span class="clause-number">2.1</span> The Receiving Party agrees to: (a) hold the Confidential Information in strict confidence; (b) not disclose the Confidential Information to any third parties without the prior written consent of the Disclosing Party; (c) use the Confidential Information solely for the Purpose; and (d) protect the Confidential Information using the same degree of care as it uses to protect its own confidential information, but in no event less than reasonable care.</p>
+  <p><span class="clause-number">2.2</span> The Receiving Party may disclose Confidential Information only to its employees, agents, or contractors who have a need to know such information for the Purpose and are bound by confidentiality obligations no less restrictive than those contained herein.</p>
+</div>
+
+<div class="section">
+  <div class="section-heading">3. Term and Duration</div>
+  <p><span class="clause-number">3.1</span> This Agreement shall commence on <strong>{{startDate}}</strong> and shall remain in effect for a period of <strong>{{duration}}</strong> years from the date hereof, unless earlier terminated by mutual written consent of the Parties.</p>
+  <p><span class="clause-number">3.2</span> The obligations of confidentiality shall survive termination or expiration of this Agreement for a further period of <strong>{{postTermPeriod}}</strong> years.</p>
+</div>
+
+<div class="section">
+  <div class="section-heading">4. Intellectual Property</div>
+  <p><span class="clause-number">4.1</span> Nothing in this Agreement grants the Receiving Party any rights, title, or interest in the Confidential Information. All Confidential Information shall remain the sole and exclusive property of the Disclosing Party.</p>
+  <p><span class="clause-number">4.2</span> The Receiving Party shall not reverse engineer, disassemble, or decompile any prototypes, software, or other tangible objects that embody the Confidential Information.</p>
+</div>
+
+<div class="section">
+  <div class="section-heading">5. Return of Information</div>
+  <p>Upon request by the Disclosing Party or upon termination of this Agreement, the Receiving Party shall promptly return or destroy all tangible and intangible materials containing the Confidential Information, and shall certify in writing such return or destruction.</p>
+</div>
+
+<div class="section">
+  <div class="section-heading">6. Governing Law and Dispute Resolution</div>
+  <p><span class="clause-number">6.1</span> This Agreement shall be governed by and construed in accordance with the laws of India, including the Indian Contract Act, 1872, and the Information Technology Act, 2000, as applicable.</p>
+  <p><span class="clause-number">6.2</span> Any dispute arising out of or in connection with this Agreement shall be first attempted to be resolved by mutual negotiation. If unresolved within 30 days, the dispute shall be referred to arbitration under the Arbitration and Conciliation Act, 1996, with the seat of arbitration at <strong>{{arbitrationCity}}</strong>.</p>
+  <p><span class="clause-number">6.3</span> Subject to the above, the courts at <strong>{{jurisdiction}}</strong> shall have exclusive jurisdiction over any disputes.</p>
+</div>
+
+<div class="section">
+  <div class="section-heading">7. Remedies</div>
+  <p>The Receiving Party acknowledges that a breach of this Agreement may cause irreparable harm to the Disclosing Party for which monetary damages would be inadequate. Accordingly, the Disclosing Party shall be entitled to seek equitable relief, including injunction and specific performance, in addition to all other remedies available at law or in equity.</p>
+</div>
+
+<div class="section">
+  <div class="section-heading">8. General Provisions</div>
+  <p><span class="clause-number">8.1 Entire Agreement:</span> This Agreement constitutes the entire agreement between the Parties with respect to the subject matter hereof and supersedes all prior negotiations, representations, and understandings.</p>
+  <p><span class="clause-number">8.2 Amendments:</span> This Agreement may only be modified by a written instrument signed by both Parties.</p>
+  <p><span class="clause-number">8.3 Severability:</span> If any provision of this Agreement is found invalid or unenforceable, the remaining provisions shall remain in full force and effect.</p>
+  <p><span class="clause-number">8.4 Waiver:</span> Failure to enforce any provision of this Agreement shall not constitute a waiver of that provision.</p>
+</div>
+
+<p>IN WITNESS WHEREOF, the Parties have executed this Non-Disclosure Agreement as of the date first written above.</p>
+
+<div class="signature-section">
+  <div class="sig-grid">
+    <div class="sig-box">
+      <div class="sig-label">DISCLOSING PARTY</div>
+      <div class="sig-line"></div>
+      <div class="sig-detail">Name: {{disclosingPartyName}}</div>
+      <div class="sig-detail">Designation: {{disclosingPartyDesignation}}</div>
+      <div class="sig-detail">Date: _______________</div>
+      <div class="stamp-area">Seal / Stamp</div>
+    </div>
+    <div class="sig-box">
+      <div class="sig-label">RECEIVING PARTY</div>
+      <div class="sig-line"></div>
+      <div class="sig-detail">Name: {{receivingPartyName}}</div>
+      <div class="sig-detail">Designation: {{receivingPartyDesignation}}</div>
+      <div class="sig-detail">Date: _______________</div>
+      <div class="stamp-area">Seal / Stamp</div>
+    </div>
+  </div>
+
+  <div class="witness-section">
+    <div class="section-heading">Witnesses</div>
+    <div class="sig-grid" style="margin-top:16px;">
+      <div class="sig-box">
+        <div class="sig-label">Witness 1</div>
+        <div class="sig-line"></div>
+        <div class="sig-detail">Name: _______________</div>
+        <div class="sig-detail">Address: _______________</div>
+      </div>
+      <div class="sig-box">
+        <div class="sig-label">Witness 2</div>
+        <div class="sig-line"></div>
+        <div class="sig-detail">Name: _______________</div>
+        <div class="sig-detail">Address: _______________</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <strong>Disclaimer:</strong> This document has been auto-generated by LegalDoc AI for informational purposes only. It is not a substitute for professional legal advice. Please consult a qualified legal professional before executing this document. LegalDoc AI does not assume any liability for the use of this document.
+</div>
+
+</body>
+</html>
